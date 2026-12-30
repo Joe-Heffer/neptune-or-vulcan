@@ -96,6 +96,7 @@ nav:
   - Roadmap: roadmap.md
   - Data & Literature: data.md
   - Novelty Search: novelty-search.md
+  - Citation Search, Two-Witness Test: two-witness-novelty.md
   - Code: code.md
   - Research Log:
       - log/index.md

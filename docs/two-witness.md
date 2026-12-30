@@ -60,15 +60,10 @@ A first measurement with public data would give an upper limit, not a detection 
 
 ## Is it new?
 
-I found no paper that splits discs by rotation speed at fixed visible mass and compares their lensing. This rests on four web searches and six abstracts, so confidence is low to moderate.
+**Partly.** The way of measuring is not new. Applying it to disc rotation, to separate a law from a halo, may be. A [citation search](two-witness-novelty.md) of 959 papers found no example, and confidence is moderate.
 
-| Paper | What it did | What it leaves open |
-|---|---|---|
-| [Reyes et al. 2011](https://arxiv.org/abs/1110.4107) | Combined disc speeds and lensing in bins of stellar mass | Average galaxies only, no offset from the average |
-| [van Uitert et al. 2012](https://arxiv.org/abs/1211.0543) | Compared stellar mass and velocity dispersion as tracers of lensing | Bulge-dominated galaxies, no test of a law |
-| [Charlton et al. 2017](https://arxiv.org/abs/1707.04924) | Larger galaxies have heavier halos at fixed stellar mass | Uses size, not motion |
-| [Brouwer et al. 2021](https://arxiv.org/abs/2106.11677) | Early and late types of equal stellar mass differ in lensing by at least 6σ | Uses type and colour, which also track visible mass errors |
-| [Mistele et al. 2024](https://arxiv.org/abs/2406.09685) | Lensing speeds follow the relation between visible mass and rotation speed for both types | Binned by mass, not by speed at fixed mass |
+* **Already done:** [van Uitert et al. 2012](https://arxiv.org/abs/1211.0543) removed the trend of lensing with stellar mass, then compared galaxies with high and low velocity dispersion. They used bulge-dominated galaxies and found a weak hint of a remaining dependence
+* **Possibly new:** the same comparison for the rotation of discs, scaled against mocks of a law, slaved halos and independent halos, with the leak from visible mass errors modelled
 
 ## What each result would mean
 
@@ -80,11 +75,12 @@ A null result needs large samples to be useful. The two-witness test is still on
 
 ## Next steps
 
-1. **Prior art:** search citations of the five papers above. Stop if the split has been done.
+1. **Prior art:** [searched](two-witness-novelty.md), with no match for discs. Ask a lensing researcher before relying on this.
 2. **Mass errors:** find out whether the leak can be controlled. Try gas-rich galaxies, where stellar mass errors matter less, and hold gas fraction and size fixed. Stop if a plausible mass error can imitate *s* = 1.
 3. **Simulations:** measure *b* in IllustrisTNG or EAGLE. Halos there respond to their galaxies, which may weaken the link between disc and outskirts.
-4. **Overlap:** count galaxies with both speeds and lensing. Continue only if the forecast reaches 3σ for the *b* found in step 3.
-5. **Plan:** fix the analysis before joining any speed catalogue to a lensing catalogue.
+4. **Isolation:** choose galaxies with spectroscopic redshifts. [A December 2026 preprint](https://arxiv.org/abs/2612.18036) finds that photometric selection lets in neighbours and distorts lensing at large radii.
+5. **Overlap:** count galaxies with both speeds and lensing. Continue only if the forecast reaches 3σ for the *b* found in step 3.
+6. **Plan:** fix the analysis before joining any speed catalogue to a lensing catalogue.
 
 ## Limits of the forecast
 
