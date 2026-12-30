@@ -66,6 +66,7 @@ False alarms on slaved universes, when the test universe differs from the traini
 * [Another 2023 study](https://arxiv.org/abs/2305.19978) used machine learning and found no other galaxy property that tightens the relation.
 * An [October 2026 preprint](https://arxiv.org/abs/2610.05871) fits halos and modified dynamics to all 175 SPARC galaxies and finds neither clearly ahead. Its author [later corrected](https://arxiv.org/abs/2612.25635) some of its other conclusions.
 * A [2026 audit](https://arxiv.org/abs/2608.08945) shows that adjusting stellar mass galaxy by galaxy can create false structure in the residuals.
+* [NIHAO simulations](https://arxiv.org/abs/1902.06751) with dark matter give 0.079 dex of scatter, larger in small galaxies than in massive ones. A [larger mock catalogue](https://arxiv.org/abs/2102.13116) traces the scatter mainly to halo mass and concentration.
 * [A 2014 paper](https://arxiv.org/abs/1412.3767) described the idea of a hidden degree of freedom per galaxy.
 
 * A [December 2026 preprint](https://arxiv.org/abs/2612.25635) is the closest match. It measures the galaxy-to-galaxy scatter of the acceleration scale and checks it on mocks, but it assumes a MOND-type law and has no halo mocks.
@@ -89,6 +90,7 @@ These published results mean the SPARC analysis cannot be fully blind.
 * **SPARC:** 175 galaxies, public. Used for development.
 * **WALLABY pilot releases:** about 236 kinematic models, public.
 * **Apertif:** 568 galaxies with [new rotation curves](https://www.aanda.org/articles/aa/full_html/2026/10/aa61305-26/aa61305-26.html) (October 2026). Most have only 3 or 4 points each, and mass models are not included. I did not confirm where the data is hosted.
+* **MIGHTEE-HI and LADUMA:** [130 galaxies](https://arxiv.org/abs/2608.03576) with resolved stellar masses. The paper indicates that some of the data are available only on request.
 * **BIG-SPARC:** about 4,000 galaxies with mass models, [in preparation](https://arxiv.org/abs/2411.13329). I found no public release. This is the best sealed final test.
 
 ## Computing
@@ -109,13 +111,14 @@ Each network trained in under 9 minutes on two ordinary processor cores. No HPC 
 
 * Write a full hierarchical Bayesian fit with a flexible halo recipe. This is the opponent that matters, and I have not tested it. Include [correlated errors between radii](https://arxiv.org/abs/2612.25635)
 * Broaden the mock universes: more laws, halo shapes, error models and selection effects. Vary the size and length of errors shared between neighbouring radii, which are fixed at present
+* Check whether *s* depends on galaxy mass, as [simulated scatter does](https://arxiv.org/abs/1902.06751)
 
 **Continue if** false alarms stay below 10% in every stress test. If the Bayesian fit matches the transformer, use the fit and drop the network. The physics question stays the same.
 
 ### Stage 2: cases with known answers
 
 * Simulated planetary systems with a hidden planet (Neptune) or a changed law (Mercury)
-* Galaxies from published simulations such as IllustrisTNG and EAGLE, which contain dark matter. These set the value of *s* to expect. It may be below 1, because halos and galaxies grow together
+* Galaxies from published simulations such as IllustrisTNG, EAGLE and [NIHAO](https://arxiv.org/abs/1902.06751), which contain dark matter. These set the value of *s* to expect. It may be below 1, because halos and galaxies grow together
 
 **Continue if** the method gets the known cases right and simulated galaxies give an *s* clearly above 0.
 
