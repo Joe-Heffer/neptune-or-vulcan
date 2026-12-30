@@ -65,8 +65,12 @@ False alarms in law universes, 131 galaxies:
 | Stellar mass errors 0.15 dex | 4% |
 | Halo mass also set by size (affects only cluster counts here) | 5% |
 | 10% distance errors | 7% |
+| Stellar mass errors 0.05 dex | 12% |
+| Cluster number proportional to stellar mass | 12% |
 | **SPARC catalogue distance errors** | **52%** |
 | **Stellar mass error that grows outwards** | **74%** |
+
+With 100 universes per case, these rates are uncertain by about 2 to 5 points. The two 12% cases are slightly above the 10% limit proposed below and need a longer run.
 
 The last case is a worst case, with the outward growth in step with the overall error in every galaxy. It is the main threat, and an exact calculation without noise confirms it.
 
