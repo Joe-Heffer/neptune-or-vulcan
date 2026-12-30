@@ -1,0 +1,29 @@
+Slope b and speed scatter d (dex). Default errors: speed 0.05, mass 0.10 dex
+law     s=0    b= 0.83  scatter=0.0578
+slaved  s=0    b= 1.90  scatter=0.0591
+halo    s=0.5  b= 2.36  scatter=0.0619
+halo    s=1    b= 3.34  scatter=0.0695
+
+Stress tests with nothing hidden: b, and hidden speed scatter (dex)
+wrongly inferred by subtracting the assumed errors from the variance
+speed errors 1.5x  law     b= 0.43  false scatter=0.056
+speed errors 1.5x  slaved  b= 1.04  false scatter=0.056
+mass errors 1.5x   law     b= 1.41  false scatter=0.025
+mass errors 1.5x   slaved  b= 2.63  false scatter=0.029
+mass errors 0      law     b=-0.00  false scatter=0.000
+mass errors 0      slaved  b= 0.47  false scatter=0.000
+for comparison, s=1 adds 0.037 and s=0.5 adds 0.018
+
+Lenses needed for 3 sigma over the slaved slope, shape noise only
+sources/arcmin2   mass error   s=0.5      s=1
+       6            0.05      771,221    60,744
+       6            0.10    1,366,844   100,565
+       6            0.15    2,392,584   165,003
+      25            0.05      185,093    14,579
+      25            0.10      328,042    24,136
+      25            0.15      574,220    39,601
+
+Speed measured further in (disc scale lengths), 25 sources/arcmin2, mass error 0.10
+ 1.5  law b= 0.67  slaved b= 1.11  halo s=1 b= 1.93  lenses for 3 sigma=   76,621
+ 2.2  law b= 0.75  slaved b= 1.47  halo s=1 b= 2.66  lenses for 3 sigma=   39,291
+   4  law b= 0.83  slaved b= 1.90  halo s=1 b= 3.34  lenses for 3 sigma=   24,136
