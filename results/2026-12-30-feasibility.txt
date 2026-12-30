@@ -1,0 +1,50 @@
+Networks: 6,000 steps, 400 test universes per case (300 for stress tests). 30 December 2026.
+
+attention 0 5 s loss 0.12
+attention 1000 84 s loss -0.77
+attention 2000 166 s loss -1.236
+attention 3000 248 s loss -1.224
+attention 4000 334 s loss -1.463
+attention 5000 412 s loss -1.696
+attention 5999 495 s loss -1.891
+attention  law         estimate -0.00  16-84% -0.00-0.00
+attention  law+field   estimate 0.00  16-84% -0.00-0.00
+attention  slaved      estimate 0.11  16-84% 0.06-0.24
+attention  halo s=0.5  estimate 0.26  16-84% 0.12-0.69
+attention  halo s=1    estimate 0.95  16-84% 0.47-1.16
+attention  5% false alarms on law: detects s=1 in 1.00, s=0.5 in 1.00
+attention  5% false alarms on law+field: detects s=1 in 1.00, s=0.5 in 1.00
+attention  5% false alarms on slaved: detects s=1 in 0.84, s=0.5 in 0.29
+
+pooling 0 4 s loss 0.129
+pooling 1000 56 s loss -0.801
+pooling 2000 112 s loss 0.403
+pooling 3000 165 s loss -0.793
+pooling 4000 219 s loss -1.242
+pooling 5000 274 s loss -1.455
+pooling 5999 356 s loss -1.529
+pooling    law         estimate 0.00  16-84% -0.00-0.00
+pooling    law+field   estimate 0.00  16-84% -0.00-0.00
+pooling    slaved      estimate 0.37  16-84% 0.23-0.55
+pooling    halo s=0.5  estimate 0.43  16-84% 0.29-0.57
+pooling    halo s=1    estimate 0.54  16-84% 0.40-0.70
+pooling    5% false alarms on law: detects s=1 in 1.00, s=0.5 in 1.00
+pooling    5% false alarms on law+field: detects s=1 in 1.00, s=0.5 in 1.00
+pooling    5% false alarms on slaved: detects s=1 in 0.17, s=0.5 in 0.07
+
+Stress tests (attention network, retrained with the same seed)
+halo mass also set by galaxy size: slaved s=0 estimate 0.20 (0.10-0.52), above threshold 0.19
+halo mass also set by galaxy size: halo s=1 estimate 1.04 (0.55-1.21), above threshold 0.88
+catalogue errors 1.5x too small: law s=0 estimate -0.00, above threshold 0.00
+catalogue errors 1.5x too small: slaved s=0 estimate 0.31 (0.12-0.74), above threshold 0.38
+catalogue errors 1.5x too small: halo s=1 estimate 1.08 (0.67-1.22), above threshold 0.94
+non-circular motions doubled: law s=0 estimate -0.00, above threshold 0.01
+non-circular motions doubled: slaved s=0 estimate 0.21 (0.09-0.57), above threshold 0.23
+non-circular motions doubled: halo s=1 estimate 1.03 (0.62-1.21), above threshold 0.90
+
+Simple fit, 40 test universes per case
+law s estimate 0.05 (0.03-0.22)
+slaved s estimate 1.54 (1.26-1.96)
+halo s=0.5 s estimate 1.64 (1.39-2.04)
+halo s=1 s estimate 1.91 (1.65-2.26)
+5% false alarms on slaved: detects s=1 0.20, s=0.5 0.10

@@ -1,0 +1,138 @@
+# Neptune or Vulcan: is dark matter there, or is the law wrong?
+
+30 December 2026. A research plan with a simulated feasibility test. The measured galaxy velocities have not been opened.
+
+**Label:** [Sim] result from this project’s simulations.
+
+## Question
+
+In 1846 Uranus was off course because of an unseen planet, Neptune. Mercury was also off course, and the planet proposed to explain it, Vulcan, did not exist. The law of gravity needed changing. Galaxies pose the same choice.
+
+* **Neptune: unseen matter with its own history.** Two galaxies with identical visible matter can have different dark halos.
+* **Vulcan: no hidden matter, a different law.** Identical visible matter always gives identical motion.
+
+So the project asks: **after allowing for measurement error, does a galaxy’s motion hold information that its visible matter does not?**
+
+This tests the hunch that dark matter is a symptom of a flaw in current theory, and it can count against the hunch as well as for it.
+
+## What is measured
+
+One number, *s*, the strength of hidden differences between galaxies. *s* = 0 means none. *s* = 1 means the galaxy-to-galaxy scatter in halo mass and concentration assumed for standard dark matter.
+
+| Universe | Hidden differences | Meaning |
+|---|---|---|
+| Law | *s* = 0 | Motion follows visible matter through a modified law |
+| Law with outside field | *s* = 0 | As above, but neighbours’ gravity also matters |
+| Slaved halo | *s* = 0 | Dark matter exists, but visible matter fixes it completely |
+| Independent halo | *s* about 1 | Dark matter with its own history |
+
+## Feasibility [Sim]
+
+Mock universes use the visible matter, radii and quoted errors of 131 SPARC galaxies. The law, halo recipe and error sizes vary from universe to universe.
+
+The hard case is an independent halo against a slaved one. With the threshold set to give 5% false alarms on slaved universes:
+
+| Method | Detects *s* = 1 | Detects *s* = 0.5 |
+|---|---|---|
+| Transformer, galaxies attend to each other | 84% | 29% |
+| Same-size network, no attention, averages the galaxies | 17% | 7% |
+| Simple statistical fit with a flexible average law | 20% | 10% |
+
+Networks were tested on 400 universes per case, the simple fit on 40.
+
+### What I learned
+
+* **The obvious measure fails.** I first planned to measure how well a galaxy’s inner motion predicts its outer motion. Errors in distance, inclination and stellar mass create that link by themselves: 1.8 bits per galaxy with no halo, against 2.15 with one.
+* **The simple fit is misled.** It gives *s* = 1.54 when the answer is 0, because its average law cannot describe a slaved halo.
+* **Attention has a clear job.** The network must work out each universe’s law from its galaxies before it can see what is left over. Comparing galaxies with one another does that.
+* **Separating a law from any kind of halo was easy in these mocks.** Expect this to be harder with measured galaxies, because my mocks leave out much of galaxy formation.
+
+### Where it breaks
+
+False alarms on slaved universes, when the test universe differs from the training set (5% expected):
+
+| Change | False alarms |
+|---|---|
+| Halo mass also depends on galaxy size | 19% |
+| Non-circular motions doubled | 23% |
+| Catalogue errors 1.5 times too small | 38% |
+
+**This is the main weakness.** An underestimated error looks like hidden information. The training universes must be much more varied before any measured velocity is used.
+
+## What is already known
+
+* The relation between visible matter and motion is very tight. [A 2023 analysis](https://arxiv.org/abs/2303.11314) finds an intrinsic scatter of 0.034 dex.
+* [A 2018 study](https://arxiv.org/abs/1803.00022) reports earlier work in which standard dark matter models overpredict the scatter by about 3.5σ.
+* [Another 2023 study](https://arxiv.org/abs/2305.19978) used machine learning and found no other galaxy property that tightens the relation.
+* An [October 2026 preprint](https://arxiv.org/abs/2610.05871) fits halos and modified dynamics to all 175 SPARC galaxies and finds neither clearly ahead.
+* A [2026 audit](https://arxiv.org/abs/2608.08945) shows that adjusting stellar mass galaxy by galaxy can create false structure in the residuals.
+* [A 2014 paper](https://arxiv.org/abs/1412.3767) described the idea of a hidden degree of freedom per galaxy.
+
+**Possibly new:** one measure of hidden per-galaxy information, with the law itself unknown, calibrated on universes where the answer is known. My searches found no example. They were short, so confidence is moderate.
+
+These published results mean the SPARC analysis cannot be fully blind.
+
+## Data
+
+* **SPARC:** 175 galaxies, public. Used for development.
+* **WALLABY pilot releases:** about 236 kinematic models, public.
+* **Apertif:** 568 galaxies with [new rotation curves](https://www.aanda.org/articles/aa/full_html/2026/10/aa61305-26/aa61305-26.html) (October 2026). Most have only 3 or 4 points each, and mass models are not included. I did not confirm where the data is hosted.
+* **BIG-SPARC:** about 4,000 galaxies with mass models, [in preparation](https://arxiv.org/abs/2411.13329). I found no public release. This is the best sealed final test.
+
+## Computing
+
+Each network trained in under 9 minutes on two ordinary processor cores. No HPC is needed for Stages 0 to 3. One GPU would help later, for thousands of galaxies per universe, more varied universes and repeated training runs.
+
+## Stages
+
+### Stage 0: novelty
+
+* Search citations of arXiv 2303.11314, 2305.19978 and 1803.00022
+
+**Continue if** nobody has published the same test.
+
+### Stage 1: a fair opponent
+
+* Write a full hierarchical Bayesian fit with a flexible halo recipe. This is the opponent that matters, and I have not tested it
+* Broaden the mock universes: more laws, halo shapes, error models and selection effects
+
+**Continue if** false alarms stay below 10% in every stress test. If the Bayesian fit matches the transformer, use the fit and drop the network. The physics question stays the same.
+
+### Stage 2: cases with known answers
+
+* Simulated planetary systems with a hidden planet (Neptune) or a changed law (Mercury)
+* Galaxies from published simulations such as IllustrisTNG and EAGLE, which contain dark matter. These set the value of *s* to expect. It may be below 1, because halos and galaxies grow together
+
+**Continue if** the method gets the known cases right and simulated galaxies give an *s* clearly above 0.
+
+### Stage 3: SPARC
+
+* Fix and publish the analysis plan, then open the measured velocities
+
+### Stage 4: BIG-SPARC
+
+* Run the unchanged method on the sealed sample when it is released
+
+## What each result would mean
+
+* ***s* near the simulated value:** evidence for matter with its own history, and against the hunch, at least in galaxies.
+* ***s* near 0:** visible matter fixes the motion. This fits a modified law, and it also fits dark matter tightly tied to visible matter. It would challenge standard galaxy formation without proving a new law.
+* **In between, or unstable:** report an upper limit and which errors must shrink.
+
+The test covers rotating disc galaxies only. Galaxy clusters and the microwave background are separate evidence for dark matter, and this does not address them. It says nothing about dark energy.
+
+## Limits of the forecast
+
+* The same simulator made the training and test universes, so the detection rates are optimistic
+* Random halo scatter is treated as unrelated to anything visible
+* Selection effects are left out
+* One network size and one training run per method. The loss was still falling when training stopped
+
+## Code
+
+* `scripts/hidden_state_forecast.py`: mock physics and error model
+* `scripts/hidden_state_recovery.py`: the simple fit
+* `scripts/universe_transformer.py`: networks and stress tests
+* `scripts/simple_fit_comparison.py`: the simple fit on the networks’ test universes
+
+SPARC tables came from the public [RARinterpret](https://github.com/Richard-Sti/RARinterpret) repository.
