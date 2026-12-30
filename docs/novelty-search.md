@@ -65,6 +65,25 @@ An Elicit report on the project’s question, run on 30 December 2026, returned 
 * It does not include Li et al. 2021, which disputes the method behind the claims that *a*₀ varies
 * Desmond 2023 finds that extra measurement uncertainty could reduce the intrinsic scatter to zero
 
+## Consensus search
+
+A second AI search, with Consensus, was run on whether galaxy-to-galaxy scatter in the acceleration relation has been measured at fixed visible mass. I checked the papers below against their abstracts, and in places their full text. **I found none that runs our test.**
+
+| Paper | What it finds | Why it matters here |
+|---|---|---|
+| [Dutton et al. 2019, 1902.06751](https://arxiv.org/abs/1902.06751) | NIHAO simulations with dark matter give 0.079 dex of scatter, about 0.04 dex in massive galaxies and 0.11 dex in small ones. Observations show a similar trend. The authors say this strongly disfavours MOND | A simulated case with dark matter for Stage 2. Scatter may depend on mass, and one value of *s* would average over that |
+| [Paranjape and Sheth 2021, 2102.13116](https://arxiv.org/abs/2102.13116) | About 342,000 mock central galaxies in standard dark matter. The full text attributes the scatter mainly to differences in halo mass and concentration | The same two halo properties that define our *s* |
+| [Vărăşteanu et al. 2026, 2608.03576](https://arxiv.org/abs/2608.03576) | 130 galaxies selected by their gas, with stellar mass resolved by radius, give 0.096 dex of intrinsic scatter | A possible independent sample |
+
+Dutton et al. and Vărăşteanu et al. were already in the citation list, and I had not picked them out.
+
+The search also returned work already covered here: Desmond 2023, Stiskalek and Desmond 2023, Li et al. 2018, da Silva’s two papers and [2412.03547](https://arxiv.org/abs/2412.03547).
+
+Other results are less close:
+
+* [Santos and Felizardo 2026](https://doi.org/10.3390/particles9030070) use symbolic regression to recover a relation like the radial acceleration relation from SPARC
+* Self-published Zenodo records by [Radcliffe](https://doi.org/10.5281/zenodo.19268221), [Kusaka](https://doi.org/10.5281/zenodo.21596826) and [Pruyn](https://doi.org/10.5281/zenodo.20693031) fit or analyse SPARC. They state no peer review. Radcliffe reports that the size of a point’s deviation from the relation can be predicted from galaxy properties
+
 ## Gaps
 
 * **The Elicit search was by question, not by citation.** NASA ADS and Dimensions were not used. ADS needs an API key, which I did not have, and I did not try Dimensions
