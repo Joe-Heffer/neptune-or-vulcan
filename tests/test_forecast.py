@@ -12,6 +12,7 @@ if not DATA.exists():
 sys.path.insert(0, str(ROOT / "scripts"))
 sys.argv = ["test", str(DATA)]  # the script reads its data path at import
 import hidden_state_forecast as f  # noqa: E402
+import scatter_scale  # noqa: E402
 
 GALAXIES = f.load()
 
@@ -38,3 +39,14 @@ def test_law_is_newtonian_at_high_acceleration():
     t = dict(GALAXIES[0], Vg=GALAXIES[0]["Vg"] * 0, Vb=GALAXIES[0]["Vb"] * 0,
              Vd=np.sqrt(1e4 * f.A0 * GALAXIES[0]["R"] / 0.5))
     assert np.allclose(f.model(t, "law", np.zeros(7)), np.log10(1e4 * f.A0), atol=1e-6)
+
+
+def test_law_has_no_scatter_and_slaved_halo_has_no_hidden_scatter():
+    assert np.all(scatter_scale.scatter(GALAXIES, "law", 1.0, draws=2)[0] < 1e-6)
+    total, hidden = scatter_scale.scatter(GALAXIES, "halo", 0.0, draws=2)
+    assert np.all(hidden == 0) and np.all(total > 0.05)
+
+
+def test_hidden_scatter_grows_with_s():
+    low, high = (scatter_scale.scatter(GALAXIES, "halo", s, draws=5)[1][0] for s in (0.5, 1.0))
+    assert 1.8 < high / low < 2.2

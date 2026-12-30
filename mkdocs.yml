@@ -91,11 +91,13 @@ nav:
   - Method: method.md
   - Results:
       - Feasibility [Sim]: results/feasibility.md
+      - What s means in dex [Sim]: results/scatter-scale.md
   - Roadmap: roadmap.md
   - Data & Literature: data.md
   - Novelty Search: novelty-search.md
   - Code: code.md
   - Research Log:
       - log/index.md
+      - 2026-12-30 · What s means in dex: log/2026-12-30-scatter-scale.md
       - 2026-12-30 · Feasibility: log/2026-12-30-feasibility.md
       - Extending This Site: contributing.md
