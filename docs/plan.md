@@ -68,7 +68,17 @@ False alarms on slaved universes, when the test universe differs from the traini
 * A [2026 audit](https://arxiv.org/abs/2608.08945) shows that adjusting stellar mass galaxy by galaxy can create false structure in the residuals.
 * [A 2014 paper](https://arxiv.org/abs/1412.3767) described the idea of a hidden degree of freedom per galaxy.
 
-**Possibly new:** one measure of hidden per-galaxy information, with the law itself unknown, calibrated on universes where the answer is known. My searches found no example. They were short, so confidence is moderate.
+* A [December 2026 preprint](https://arxiv.org/abs/2612.25635) is the closest match. It measures the galaxy-to-galaxy scatter of the acceleration scale and checks it on mocks, but it assumes a MOND-type law and has no halo mocks.
+
+**Not new:** measuring hidden scatter between galaxies, checking it on mock galaxies, or using machine learning to look for extra information.
+
+**Possibly new:** the combination of three things.
+
+* The law is unknown and learned from the galaxies themselves
+* Mock universes include laws, slaved halos and independent halos
+* The result is on a scale where 0 means nothing hidden and 1 means standard halo scatter
+
+I screened 450 citing papers and found no example of this combination. Confidence is moderate, because NASA ADS was not checked. See [the novelty search](novelty-search.md).
 
 These published results mean the SPARC analysis cannot be fully blind.
 
@@ -91,10 +101,12 @@ Each network trained in under 9 minutes on two ordinary processor cores. No HPC 
 
 **Continue if** nobody has published the same test.
 
+**Outcome, 30 December 2026:** passed, with a narrower claim. A check in NASA ADS is still to do.
+
 ### Stage 1: a fair opponent
 
-* Write a full hierarchical Bayesian fit with a flexible halo recipe. This is the opponent that matters, and I have not tested it
-* Broaden the mock universes: more laws, halo shapes, error models and selection effects
+* Write a full hierarchical Bayesian fit with a flexible halo recipe. This is the opponent that matters, and I have not tested it. Include [correlated errors between radii](https://arxiv.org/abs/2612.25635)
+* Broaden the mock universes: more laws, halo shapes, error models and selection effects. Vary the size and length of errors shared between neighbouring radii, which are fixed at present
 
 **Continue if** false alarms stay below 10% in every stress test. If the Bayesian fit matches the transformer, use the fit and drop the network. The physics question stays the same.
 
@@ -134,5 +146,6 @@ The test covers rotating disc galaxies only. Galaxy clusters and the microwave b
 * `scripts/hidden_state_recovery.py`: the simple fit
 * `scripts/universe_transformer.py`: networks and stress tests
 * `scripts/simple_fit_comparison.py`: the simple fit on the networks’ test universes
+* `scripts/citation_search.py`: collects papers citing the three seed papers
 
 SPARC tables came from the public [RARinterpret](https://github.com/Richard-Sti/RARinterpret) repository.
