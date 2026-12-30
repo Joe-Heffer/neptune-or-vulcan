@@ -1,0 +1,228 @@
+{% extends "main.html" %}
+
+{% block tabs %}
+  {{ super() }}
+{% endblock %}
+
+{% block container %}
+<main class="nv-home-wrap">
+<div class="nv-home md-typeset">
+  <section class="nv-hero" aria-labelledby="nv-hero-title">
+    <p class="nv-eyebrow">Astrophysics Research Monograph &middot; Blind Protocol</p>
+    <h1 id="nv-hero-title">Neptune or Vulcan?</h1>
+    <p class="nv-lead">
+      Uranus strayed because of an unseen planet, Neptune. Mercury strayed because the law of gravity needed changing, and Vulcan did not exist. This project asks whether a galaxy&rsquo;s motion holds information that its visible matter does not.
+    </p>
+    <div class="nv-hero-actions">
+      <a class="nv-btn nv-btn-primary" href="{{ 'plan/' | url }}">Read the research plan</a>
+      <a class="nv-btn nv-btn-secondary" href="{{ 'results/feasibility/' | url }}">Inspect feasibility [Sim]</a>
+    </div>
+  </section>
+
+  <section class="nv-status-strip" aria-label="Project status summary">
+    <div class="nv-status-item">
+      <span class="nv-status-label">Current stage</span>
+      <span class="nv-status-value">Feasibility complete &middot; Stage 0 next</span>
+    </div>
+    <div class="nv-status-item">
+      <span class="nv-status-label">Blinding</span>
+      <span class="nv-status-value"><span class="nv-badge nv-badge-blind">Blind</span> <code>Vobs</code> never loaded</span>
+    </div>
+    <div class="nv-status-item">
+      <span class="nv-status-label">Mock sample</span>
+      <span class="nv-status-value">131 SPARC galaxies &middot; 3,034 radii</span>
+    </div>
+    <div class="nv-status-item">
+      <span class="nv-status-label">Last updated</span>
+      <span class="nv-status-value">30 December 2026</span>
+    </div>
+  </section>
+
+  <section class="nv-section" aria-labelledby="nv-dichotomy-title">
+    <div class="nv-section-head">
+      <h2 id="nv-dichotomy-title">One observable, <em>s</em>, separates two explanations</h2>
+      <p>
+        After allowing for measurement error, the test measures the strength of hidden per-galaxy differences between galaxies with identical visible matter.
+      </p>
+    </div>
+
+    <div class="nv-dichotomy">
+      <article class="nv-panel nv-panel-neptune">
+        <div class="nv-panel-meta">
+          <span class="nv-panel-tag">Neptune &middot; <em>s</em> &approx; 1</span>
+          <span class="nv-panel-year">1846 analogy</span>
+        </div>
+        <h3>Unseen matter with its own history</h3>
+        <p>
+          Two galaxies with identical stars and gas can inhabit different dark matter halos. Halo mass and concentration scatter independently, leaving correlated residuals across radius that visible matter cannot predict.
+        </p>
+      </article>
+
+      <article class="nv-panel nv-panel-vulcan">
+        <div class="nv-panel-meta">
+          <span class="nv-panel-tag">Vulcan &middot; <em>s</em> = 0</span>
+          <span class="nv-panel-year">1915 analogy</span>
+        </div>
+        <h3>A modified law, or a slaved halo</h3>
+        <p>
+          Identical visible matter always produces identical motion. Either gravity follows a different law (with or without an external field), or dark matter is tightly slaved to visible matter with no independent history.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="nv-section" aria-labelledby="nv-feasibility-title">
+    <div class="nv-section-head">
+      <h2 id="nv-feasibility-title">Feasibility headline <span class="nv-badge nv-badge-sim">Sim</span></h2>
+      <p>
+        Separating independent halos from slaved halos is the hard test. With the threshold fixed at 5% false alarms on slaved mock universes, cross-galaxy attention detects <em>s</em>&nbsp;=&nbsp;1 four times as often as same-size pooling or a simple REML fit.
+      </p>
+    </div>
+
+    <figure class="nv-figure">
+      <svg class="nv-chart" viewBox="0 0 720 264" role="img" aria-labelledby="home-det-title home-det-desc">
+        <title id="home-det-title">Detection rate at 5 percent false alarms on slaved mock universes</title>
+        <desc id="home-det-desc">Horizontal grouped bar chart comparing Attention transformer (84% at s=1, 29% at s=0.5), Simple REML fit (20% at s=1, 10% at s=0.5), and Pooling without attention (17% at s=1, 7% at s=0.5).</desc>
+        <!-- Gridlines -->
+        <g class="nv-grid">
+          <line x1="210" y1="32" x2="210" y2="212" />
+          <line x1="306" y1="32" x2="306" y2="212" />
+          <line x1="402" y1="32" x2="402" y2="212" />
+          <line x1="498" y1="32" x2="498" y2="212" />
+          <line x1="594" y1="32" x2="594" y2="212" />
+          <line x1="690" y1="32" x2="690" y2="212" />
+        </g>
+        <!-- Legend -->
+        <g class="nv-legend" transform="translate(210, 14)">
+          <rect x="0" y="-8" width="12" height="9" rx="1.5" class="nv-bar-primary" />
+          <text x="18" y="0">Detects s = 1</text>
+          <rect x="128" y="-8" width="12" height="9" rx="1.5" class="nv-bar-accent" />
+          <text x="146" y="0">Detects s = 0.5</text>
+          <line x1="268" y1="-4" x2="282" y2="-4" class="nv-ref-line" />
+          <text x="288" y="0">5% false-alarm baseline</text>
+        </g>
+        <!-- 5% baseline -->
+        <line x1="234" y1="32" x2="234" y2="212" class="nv-ref-line" />
+
+        <!-- Row 1: Attention -->
+        <text x="196" y="59" text-anchor="end" class="nv-label-strong">Transformer (attention)</text>
+        <text x="196" y="75" text-anchor="end" class="nv-label-sub">400 universes / case</text>
+        <rect x="210" y="45" width="403.2" height="16" rx="2" class="nv-bar-primary" />
+        <text x="621" y="58" class="nv-val-strong">84%</text>
+        <rect x="210" y="65" width="139.2" height="16" rx="2" class="nv-bar-accent" />
+        <text x="357" y="78" class="nv-val">29%</text>
+
+        <!-- Row 2: Simple fit -->
+        <text x="196" y="121" text-anchor="end" class="nv-label-strong">Simple REML fit</text>
+        <text x="196" y="137" text-anchor="end" class="nv-label-sub">40 universes / case</text>
+        <rect x="210" y="107" width="96" height="16" rx="2" class="nv-bar-muted" />
+        <text x="314" y="120" class="nv-val-strong">20%</text>
+        <rect x="210" y="127" width="48" height="16" rx="2" class="nv-bar-accent-soft" />
+        <text x="266" y="140" class="nv-val">10%</text>
+
+        <!-- Row 3: Pooling -->
+        <text x="196" y="183" text-anchor="end" class="nv-label-strong">Pooling (no attention)</text>
+        <text x="196" y="199" text-anchor="end" class="nv-label-sub">400 universes / case</text>
+        <rect x="210" y="169" width="81.6" height="16" rx="2" class="nv-bar-muted" />
+        <text x="300" y="182" class="nv-val-strong">17%</text>
+        <rect x="210" y="189" width="33.6" height="16" rx="2" class="nv-bar-accent-soft" />
+        <text x="252" y="202" class="nv-val">7%</text>
+
+        <!-- X-axis ticks -->
+        <g class="nv-axis" transform="translate(0, 232)">
+          <text x="210" text-anchor="middle">0%</text>
+          <text x="306" text-anchor="middle">20%</text>
+          <text x="402" text-anchor="middle">40%</text>
+          <text x="498" text-anchor="middle">60%</text>
+          <text x="594" text-anchor="middle">80%</text>
+          <text x="690" text-anchor="middle">100%</text>
+        </g>
+        <text x="450" y="254" text-anchor="middle" class="nv-axis-title">Detection rate at 5% false alarms on slaved-halo universes</text>
+      </svg>
+      <figcaption>
+        <strong>Figure 1.</strong> Detection power against the hardest null (slaved dark matter halos with <em>s</em>&nbsp;=&nbsp;0). All numbers are from <code>results/2026-12-30-feasibility.txt</code>. Caveat: under distribution shift, false alarms rose to 19&ndash;38%; see <a href="{{ 'results/feasibility/#stress-tests' | url }}">stress tests</a>.
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="nv-section" aria-labelledby="nv-stages-title">
+    <div class="nv-section-head">
+      <h2 id="nv-stages-title">Research stages</h2>
+      <p>
+        Each stage ends with an explicit stop rule before measured SPARC velocities are opened.
+      </p>
+    </div>
+
+    <ol class="nv-stage-list">
+      <li class="nv-stage">
+        <span class="nv-stage-num">0</span>
+        <div class="nv-stage-body">
+          <h3>Novelty <span class="nv-stage-status">Next</span></h3>
+          <p>Search citations of arXiv 2303.11314, 2305.19978 and 1803.00022 to confirm nobody has published the same blind hidden-information test.</p>
+        </div>
+      </li>
+      <li class="nv-stage">
+        <span class="nv-stage-num">1</span>
+        <div class="nv-stage-body">
+          <h3>A fair opponent</h3>
+          <p>Build a full hierarchical Bayesian fit with a flexible halo recipe and broaden the mock universes until stress-test false alarms stay below 10%.</p>
+        </div>
+      </li>
+      <li class="nv-stage">
+        <span class="nv-stage-num">2</span>
+        <div class="nv-stage-body">
+          <h3>Known answers</h3>
+          <p>Validate on simulated planetary systems (Neptune vs. Mercury) and dark-matter galaxy simulations such as IllustrisTNG and EAGLE.</p>
+        </div>
+      </li>
+      <li class="nv-stage">
+        <span class="nv-stage-num">3</span>
+        <div class="nv-stage-body">
+          <h3>SPARC <span class="nv-badge nv-badge-blind">Blind until fixed</span></h3>
+          <p>Fix and publish the analysis plan, then open the measured rotation velocities for the first time.</p>
+        </div>
+      </li>
+      <li class="nv-stage">
+        <span class="nv-stage-num">4</span>
+        <div class="nv-stage-body">
+          <h3>BIG-SPARC</h3>
+          <p>Run the unchanged method on the sealed ~4,000-galaxy sample once publicly released.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="nv-section nv-section-last" aria-labelledby="nv-explore-title">
+    <div class="nv-section-head">
+      <h2 id="nv-explore-title">Explore the documentation</h2>
+    </div>
+    <div class="nv-nav-grid">
+      <a class="nv-nav-card" href="{{ 'method/' | url }}">
+        <h3>Method</h3>
+        <p>Residual covariance model, universe families, and why cross-galaxy attention beats pooling and REML.</p>
+      </a>
+      <a class="nv-nav-card" href="{{ 'results/feasibility/' | url }}">
+        <h3>Feasibility Results</h3>
+        <p>Interactive-free SVG charts of detection power, recovered <em>s</em> intervals, stress tests, and raw logs.</p>
+      </a>
+      <a class="nv-nav-card" href="{{ 'roadmap/' | url }}">
+        <h3>Roadmap &amp; Issues</h3>
+        <p>Blinding guardrails, stop rules, and all 17 open GitHub issues grouped by stage.</p>
+      </a>
+      <a class="nv-nav-card" href="{{ 'data/' | url }}">
+        <h3>Data &amp; Literature</h3>
+        <p>SPARC, WALLABY, Apertif, BIG-SPARC, and the prior papers motivating this test.</p>
+      </a>
+      <a class="nv-nav-card" href="{{ 'code/' | url }}">
+        <h3>Code &amp; Reproducibility</h3>
+        <p>Exact setup steps, test suite, and CLI commands to reproduce every feasibility number.</p>
+      </a>
+      <a class="nv-nav-card" href="{{ 'contributing/' | url }}">
+        <h3>Extending This Site</h3>
+        <p>How to log new experiments, drop in new results, use <code>[Sim]</code>/<code>[Obs]</code> badges, and deploy.</p>
+      </a>
+    </div>
+  </section>
+</div>
+</main>
+{% endblock %}

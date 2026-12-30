@@ -1,0 +1,100 @@
+site_name: Neptune or Vulcan?
+site_description: Does a galaxy's motion hold information that its visible matter does not?
+site_author: Joe Heffer
+site_url: https://joe-heffer.github.io/neptune-or-vulcan/
+
+repo_url: https://github.com/Joe-Heffer/neptune-or-vulcan
+repo_name: Joe-Heffer/neptune-or-vulcan
+edit_uri: edit/main/docs/
+
+copyright: "MIT License &middot; Blind research project"
+
+theme:
+  name: material
+  custom_dir: docs/overrides
+  font: false
+  language: en
+  logo: assets/mark.svg
+  favicon: assets/mark.svg
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Switch to observatory dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to archival light mode
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.top
+    - navigation.indexes
+    - navigation.footer
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.action.edit
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.arithmatex:
+      generic: true
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/Joe-Heffer/neptune-or-vulcan
+      name: Source repository on GitHub
+
+extra_css:
+  - https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css
+  - stylesheets/extra.css
+
+extra_javascript:
+  - https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js
+  - https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js
+  - javascripts/katex.js
+
+nav:
+  - Home: index.md
+  - Research Plan: plan.md
+  - Method: method.md
+  - Results:
+      - Feasibility [Sim]: results/feasibility.md
+  - Roadmap: roadmap.md
+  - Data & Literature: data.md
+  - Code: code.md
+  - Research Log:
+      - log/index.md
+      - 2026-12-30 · Feasibility: log/2026-12-30-feasibility.md
+      - Extending This Site: contributing.md
