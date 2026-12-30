@@ -33,6 +33,7 @@ python hidden_state_recovery.py $DATA 4
 python universe_transformer.py $DATA attention 900 6000   # or: pooling
 python simple_fit_comparison.py $DATA 40
 python scatter_scale.py $DATA
+python two_witness_forecast.py $DATA 131 100
 ```
 
 Each network trains in under 9 minutes on two CPU cores. No HPC is needed for the early stages.
