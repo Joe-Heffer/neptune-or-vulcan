@@ -1,6 +1,6 @@
 # Roadmap & Issues
 
-Progress is organized into five gated stages, tracked live in [GitHub Issues](https://github.com/Joe-Heffer/neptune-or-vulcan/issues) (overview: [#17](https://github.com/Joe-Heffer/neptune-or-vulcan/issues/17)).
+Progress is organized into gated stages, tracked live in [GitHub Issues](https://github.com/Joe-Heffer/neptune-or-vulcan/issues) (overview: [#17](https://github.com/Joe-Heffer/neptune-or-vulcan/issues/17)).
 
 !!! warning "Blinding Protocol"
     **Do not load measured galaxy velocities (`Vobs`) until Stage 3.** This rule is enforced in code inside `scripts/hidden_state_forecast.py` (which skips the `Vobs` column when parsing `MassModels_Lelli2016c.txt`) and verified automatically by `tests/test_forecast.py::test_measured_velocities_are_not_loaded`.
@@ -19,6 +19,14 @@ Progress is organized into five gated stages, tracked live in [GitHub Issues](ht
 | [#2](https://github.com/Joe-Heffer/neptune-or-vulcan/issues/2) | Ask Harry Desmond whether this has been done | Research |
 | [#3](https://github.com/Joe-Heffer/neptune-or-vulcan/issues/3) | Decision: is the test new enough to continue? | Decision |
 
+## Stage 0.5: Is there enough power?
+
+**Continue with SPARC if** the forecast detects the expected $s$ in at least **80%** of mock universes, with 5% false alarms. A [first comparison](results/scatter-scale.md) suggests that the expected $s$ may be about 0.5 or less in massive galaxies.
+
+| Issue | Task | Type |
+| :---: | :--- | :--- |
+| [#11](https://github.com/Joe-Heffer/neptune-or-vulcan/issues/11) | Measure *s* in simulated galaxies that contain dark matter (e.g. NIHAO, IllustrisTNG, EAGLE) | Research |
+
 ## Stage 1 — A fair opponent
 
 **Continue if** false alarms stay **below 10%** in every held-back stress test. If the hierarchical Bayesian fit matches the transformer, use the fit and drop the network—the physics question stays the same.
@@ -34,12 +42,11 @@ Progress is organized into five gated stages, tracked live in [GitHub Issues](ht
 
 ## Stage 2 — Cases with known answers
 
-**Continue if** the method gets the known cases right and dark-matter galaxy simulations give an $s$ clearly above $0$.
+**Continue if** the method gets the known cases right and recovers the $s$ measured directly in the simulated galaxies.
 
 | Issue | Task | Type |
 | :---: | :--- | :--- |
 | [#10](https://github.com/Joe-Heffer/neptune-or-vulcan/issues/10) | Test on planetary systems: Neptune or Mercury | Code |
-| [#11](https://github.com/Joe-Heffer/neptune-or-vulcan/issues/11) | Measure *s* in simulated galaxies that contain dark matter (e.g. IllustrisTNG, EAGLE) | Research |
 | [#12](https://github.com/Joe-Heffer/neptune-or-vulcan/issues/12) | Decision: can the method recover known answers? | Decision |
 
 ## Stage 3 — SPARC <span class="nv-badge nv-badge-blind">Blind</span>

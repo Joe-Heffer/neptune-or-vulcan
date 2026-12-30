@@ -7,6 +7,8 @@ This project asks whether a galaxy’s motion holds information that its visible
 * *s* = 0: visible matter fixes the motion
 * *s* = 1: galaxies differ as much as standard dark matter halos are assumed to
 
+A clearly positive *s* would count against a universal law. *s* = 0 would not prove one, because dark matter tied tightly to visible matter gives the same answer.
+
 See [the plan](docs/plan.md) for the method, stages and stop rules. Work is tracked in the issues.
 
 ## Status
@@ -14,6 +16,8 @@ See [the plan](docs/plan.md) for the method, stages and stop rules. Work is trac
 Feasibility stage, using simulated galaxies only. **The analysis is blind: do not load the measured velocities (`Vobs`) until the analysis plan is fixed.**
 
 With 5% false alarms, a small transformer detected *s* = 1 in 84% of mock universes. The same-size network without attention managed 17% and a simple fit 20%. False alarms rose to between 19% and 38% when the test universes differed from the training ones. [Full output](results/2026-12-30-feasibility.txt).
+
+The mocks need work. With nothing hidden, their slaved halos scatter more than galaxies in the NIHAO simulations. The next step is to [find the *s* to expect](docs/results/scatter-scale.md) before training anything else.
 
 ## Run it
 
@@ -28,6 +32,7 @@ python hidden_state_forecast.py $DATA
 python hidden_state_recovery.py $DATA 4
 python universe_transformer.py $DATA attention 900 6000   # or: pooling
 python simple_fit_comparison.py $DATA 40
+python scatter_scale.py $DATA
 ```
 
 Each network trains in under 9 minutes on two CPU cores. No HPC is needed for the early stages.
