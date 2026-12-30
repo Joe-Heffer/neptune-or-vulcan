@@ -27,4 +27,4 @@ Key papers shaping the question, error-budget caveats, and novelty check:
 | **arXiv:2608.08945** (2026) | Audit showing that adjusting stellar mass galaxy by galaxy can create false structure in the residuals. | [arXiv:2608.08945](https://arxiv.org/abs/2608.08945) |
 | **arXiv:1412.3767** (2014) | Describes the idea of a hidden degree of freedom per galaxy. | [arXiv:1412.3767](https://arxiv.org/abs/1412.3767) |
 
-**Novelty assessment (pending Stage 0):** one calibrated measure of hidden per-galaxy information, with the law itself unknown and calibrated on universes with known answers. Short initial searches found no published example; Stage 0 (`#1`–`#3`) will search citations of `2303.11314`, `2305.19978`, and `1803.00022` systematically.
+**Novelty assessment:** a search of 450 citing papers and an Elicit search found no example of the full test. The claim is now narrower, and the decision to continue is still open. See [the novelty search](novelty-search.md).

@@ -93,6 +93,7 @@ nav:
       - Feasibility [Sim]: results/feasibility.md
   - Roadmap: roadmap.md
   - Data & Literature: data.md
+  - Novelty Search: novelty-search.md
   - Code: code.md
   - Research Log:
       - log/index.md
