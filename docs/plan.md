@@ -103,7 +103,7 @@ Each network trained in under 9 minutes on two ordinary processor cores. No HPC 
 
 **Continue if** nobody has published the same test.
 
-**Outcome, 30 December 2026:** passed, with a narrower claim.
+**Search result, 30 December 2026:** no match found, and the claim is now narrower. The decision to continue is still open ([#3](https://github.com/Joe-Heffer/neptune-or-vulcan/issues/3)).
 
 ### Stage 1: a fair opponent
 

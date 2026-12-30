@@ -6,7 +6,7 @@
 
 I found no paper that runs the same test, and an Elicit search agreed. One paper from this month comes close, and several others cover parts of it. The original novelty claim was too broad, so the plan now makes a narrower one.
 
-**Stage 0 passes, with moderate confidence.** The search had gaps, listed below.
+**The search supports continuing, with moderate confidence.** It had gaps, listed below. The decision is [issue #3](https://github.com/Joe-Heffer/neptune-or-vulcan/issues/3), after [asking Harry Desmond](https://github.com/Joe-Heffer/neptune-or-vulcan/issues/2).
 
 ## Closest matches
 
@@ -46,7 +46,7 @@ I collected papers citing the three seed papers, merged duplicates, and got 450 
 * **Screening:** I read every title, searched the abstracts of many records for terms such as “mock”, “hidden”, “hierarchical” and “neural”, and read about 40 abstracts
 * **Closer reading:** I read most of da Silva 2026, and searched or read parts of the other papers in the table
 * **Papers that do not cite the seeds:** six arXiv abstract searches and two web searches
-* **Full list:** [results/2026-12-30-citing-papers.csv](../results/2026-12-30-citing-papers.csv)
+* **Full list:** [results/2026-12-30-citing-papers.csv](https://github.com/Joe-Heffer/neptune-or-vulcan/blob/main/results/2026-12-30-citing-papers.csv)
 
 To repeat the collection, run `python scripts/citation_search.py citations.json`. Semantic Scholar limits anonymous requests and may fail for some seeds. The saved list merges two runs because of this.
 
