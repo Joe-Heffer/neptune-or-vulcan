@@ -4,7 +4,7 @@
 
 ## Result
 
-I found no paper that runs the same test. One paper from this month comes close, and several others cover parts of it. The original novelty claim was too broad, so the plan now makes a narrower one.
+I found no paper that runs the same test, and an Elicit search agreed. One paper from this month comes close, and several others cover parts of it. The original novelty claim was too broad, so the plan now makes a narrower one.
 
 **Stage 0 passes, with moderate confidence.** The search had gaps, listed below.
 
@@ -16,6 +16,7 @@ I found no paper that runs the same test. One paper from this month comes close,
 | [Desmond 2023, 2303.11314](https://arxiv.org/abs/2303.11314) | Fits the law, its intrinsic scatter and every galaxy’s distance, inclination and stellar mass together. Validated on mocks | Scatter belongs to points, not galaxies. Assumes a family of laws. No halo mocks |
 | [Stiskalek and Desmond 2023, 2305.19978](https://arxiv.org/abs/2305.19978) | Uses machine learning, with mocks, to ask whether anything beyond visible matter’s acceleration predicts motion | Tests only catalogued properties. A hidden property that correlates with none of them would be missed |
 | [2601.07799](https://arxiv.org/abs/2601.07799) (2026) | Simulation-based inference on SPARC, including the scatter between galaxies and halos | Assumes dark matter throughout. Uses each galaxy’s maximum velocity, not the full curve |
+| [Desmond 2016, 1607.01800](https://arxiv.org/abs/1607.01800) | Gives mock galaxies the same visible matter as SPARC and halos that vary, including a case with no scatter in the link between galaxy and halo mass. Compares the predicted scatter with SPARC | Standard dark matter only, with no mocks of a law. Compares summary statistics and does not infer one number for hidden variation. Does not cite the seed papers, as it is older |
 | [Stone and Courteau 2019, 1908.06105](https://arxiv.org/abs/1908.06105) | Subtracts simulated measurement error to get the intrinsic scatter, and compares it with standard dark matter predictions | Uses stars only. Scatter belongs to points. Does not cite the three seed papers |
 | [Sosna 2026, 2608.08945](https://arxiv.org/abs/2608.08945) | Asks how much per-galaxy variation the measurement uncertainties could hide | Tests named structural properties, not hidden ones |
 
@@ -49,9 +50,25 @@ I collected papers citing the three seed papers, merged duplicates, and got 450 
 
 To repeat the collection, run `python scripts/citation_search.py citations.json`. Semantic Scholar limits anonymous requests and may fail for some seeds. The saved list merges two runs because of this.
 
+## Elicit search
+
+An Elicit report on the project’s question, run on 30 December 2026, returned nine distinct papers. It found no study that uses simulation-based inference, neural networks or mocks of both a law and independent halos to separate the two cases.
+
+* **Already in the citation list:** Desmond 2023, Marra et al. 2020, Rodrigues et al. 2018 ([1806.06803](https://arxiv.org/abs/1806.06803)), Ren et al. 2018 ([1808.05695](https://arxiv.org/abs/1808.05695)) and da Silva’s October paper ([2610.05871](https://arxiv.org/abs/2610.05871))
+* **Already found another way:** Stone and Courteau 2019
+* **New and close:** Desmond 2016, added to the table above
+* **New, less close:** Lelli et al. 2016 ([1610.08981](https://arxiv.org/abs/1610.08981)) finds that measurement error drives most of the scatter. Cardone and Del Popolo 2012 ([1209.1524](https://arxiv.org/abs/1209.1524)) find that acceleration scales vary weakly with halo mass, for an assumed halo profile
+
+**Treat the report’s conclusion with caution.** It says the evidence shows that visible matter does not fully determine motion. That goes further than the papers support:
+
+* It relies on da Silva’s October paper and missed the December one, which corrects it. The later paper finds that most of the spread in *a*₀ came from ignoring correlated errors
+* It does not include Li et al. 2021, which disputes the method behind the claims that *a*₀ varies
+* Desmond 2023 finds that extra measurement uncertainty could reduce the intrinsic scatter to zero
+
 ## Gaps
 
-* **NASA ADS, Dimensions and Elicit were not used.** The issue named these. ADS needs an API key, which I did not have, and I did not try the other two. A check of the ADS citation lists would close this gap
+* **The Elicit search was by question, not by citation.** NASA ADS and Dimensions were not used. ADS needs an API key, which I did not have, and I did not try Dimensions
+* The citation search only finds papers newer than the seeds. It missed Desmond 2016, so other older papers may be missing too
 * 21 records had no abstract in these sources and were judged by title
 * One person’s wording may not match another’s. A similar test described in different terms could have been missed
 * Many of the 2026 records are self-published on Zenodo and not peer reviewed. I screened these lightly

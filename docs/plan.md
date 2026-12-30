@@ -64,13 +64,15 @@ False alarms on slaved universes, when the test universe differs from the traini
 * The relation between visible matter and motion is very tight. [A 2023 analysis](https://arxiv.org/abs/2303.11314) finds an intrinsic scatter of 0.034 dex.
 * [A 2018 study](https://arxiv.org/abs/1803.00022) reports earlier work in which standard dark matter models overpredict the scatter by about 3.5σ.
 * [Another 2023 study](https://arxiv.org/abs/2305.19978) used machine learning and found no other galaxy property that tightens the relation.
-* An [October 2026 preprint](https://arxiv.org/abs/2610.05871) fits halos and modified dynamics to all 175 SPARC galaxies and finds neither clearly ahead.
+* An [October 2026 preprint](https://arxiv.org/abs/2610.05871) fits halos and modified dynamics to all 175 SPARC galaxies and finds neither clearly ahead. Its author [later corrected](https://arxiv.org/abs/2612.25635) some of its other conclusions.
 * A [2026 audit](https://arxiv.org/abs/2608.08945) shows that adjusting stellar mass galaxy by galaxy can create false structure in the residuals.
 * [A 2014 paper](https://arxiv.org/abs/1412.3767) described the idea of a hidden degree of freedom per galaxy.
 
 * A [December 2026 preprint](https://arxiv.org/abs/2612.25635) is the closest match. It measures the galaxy-to-galaxy scatter of the acceleration scale and checks it on mocks, but it assumes a MOND-type law and has no halo mocks.
 
-**Not new:** measuring hidden scatter between galaxies, checking it on mock galaxies, or using machine learning to look for extra information.
+* [A 2016 study](https://arxiv.org/abs/1607.01800) gave mock galaxies the visible matter of SPARC and varied their halos. Standard dark matter predicted too much scatter. It had no mocks of a law.
+
+**Not new:** measuring hidden scatter between galaxies, checking it on mock galaxies, comparing it with the scatter expected from standard halos, or using machine learning to look for extra information.
 
 **Possibly new:** the combination of three things.
 
@@ -78,7 +80,7 @@ False alarms on slaved universes, when the test universe differs from the traini
 * Mock universes include laws, slaved halos and independent halos
 * The result is on a scale where 0 means nothing hidden and 1 means standard halo scatter
 
-I screened 450 citing papers and found no example of this combination. Confidence is moderate, because NASA ADS was not checked. See [the novelty search](novelty-search.md).
+I screened 450 citing papers and found no example of this combination. A separate Elicit search found none either. Confidence is moderate, because older papers and different wording are easy to miss. See [the novelty search](novelty-search.md).
 
 These published results mean the SPARC analysis cannot be fully blind.
 
@@ -101,7 +103,7 @@ Each network trained in under 9 minutes on two ordinary processor cores. No HPC 
 
 **Continue if** nobody has published the same test.
 
-**Outcome, 30 December 2026:** passed, with a narrower claim. A check in NASA ADS is still to do.
+**Outcome, 30 December 2026:** passed, with a narrower claim.
 
 ### Stage 1: a fair opponent
 
