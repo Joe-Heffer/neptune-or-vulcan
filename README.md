@@ -35,3 +35,13 @@ Each network trains in under 9 minutes on two CPU cores. No HPC is needed for th
 ## Data
 
 The galaxy tables are from [SPARC](https://arxiv.org/abs/1606.09251), fetched from the public [RARinterpret](https://github.com/Richard-Sti/RARinterpret) repository. They are not stored here.
+
+## Documentation
+
+The project documentation site is built with MkDocs Material and deployed to [joe-heffer.github.io/neptune-or-vulcan](https://joe-heffer.github.io/neptune-or-vulcan/). To preview locally:
+
+```bash
+pip install -r docs/requirements.txt
+mkdocs serve
+```
+
