@@ -31,6 +31,9 @@ python universe_transformer.py $DATA pooling   900 6000
 
 # 4. Run the simple REML fit on the exact same mock universes as step 3
 python simple_fit_comparison.py $DATA 40
+
+# 5. What s means in dex
+python scatter_scale.py $DATA
 ```
 
 Outputs saved to `results/` are plain text logs; binary arrays (`*.npy`, `*.npz`, `*.pkl`) and downloaded data (`data/`) are ignored by Git.
@@ -43,8 +46,9 @@ Outputs saved to `results/` are plain text logs; binary arrays (`*.npy`, `*.npz`
 | `scripts/hidden_state_forecast.py` | 104 | Loads SPARC visible-matter tables (skipping `Vobs`), defines `law`, `slaved`, `halo`, and `cored` physics, error Jacobians, inner-to-outer bit counts, and Fisher matrix. |
 | `scripts/hidden_state_recovery.py` | 55 | Flexible spline + polynomial mean fit with REML variance-component estimation and ~30% log-prior on nuisance error amplitudes. |
 | `scripts/universe_transformer.py` | 89 | JAX/Optax universe-level simulator and training loop comparing 4-head cross-galaxy `attention` against same-size `pooling`, plus distribution-shift stress tests. |
+| `scripts/scatter_scale.py` | 90 | Converts *s* into scatter in dex, using error-free mocks. |
 | `scripts/simple_fit_comparison.py` | 25 | Draws JAX mock universes matching `universe_transformer.py` and evaluates `hidden_state_recovery.py` across 40 universes per case. |
-| `tests/test_forecast.py` | 40 | Verifies sample size (`131` galaxies, `3,034` points), blinding (`"Vobs" not in t`), slaved-halo invariance, and Newtonian limit of `law`. |
+| `tests/test_forecast.py` | 52 | Verifies sample size (`131` galaxies, `3,034` points), blinding (`"Vobs" not in t`), slaved-halo invariance, and Newtonian limit of `law`. |
 
 ## Automated blinding check
 
@@ -54,3 +58,4 @@ Outputs saved to `results/` are plain text logs; binary arrays (`*.npy`, `*.npz`
 2. **Blinding invariant:** `"Vobs" not in t` for every loaded galaxy dictionary.
 3. `slaved` ignores halo mass and concentration offsets (`q[5:]`), while `halo` responds to them.
 4. `law` approaches the Newtonian limit at high acceleration ($10^4 a_0$).
+5. `scatter_scale.py` gives zero scatter for a law, and hidden scatter that grows with $s$.

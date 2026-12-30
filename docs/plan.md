@@ -26,6 +26,10 @@ One number, *s*, the strength of hidden differences between galaxies. *s* = 0 me
 | Slaved halo | *s* = 0 | Dark matter exists, but visible matter fixes it completely |
 | Independent halo | *s* about 1 | Dark matter with its own history |
 
+**The test is one-sided.** A clearly positive *s* counts against any law in which visible matter fixes the motion, once errors and outside fields are ruled out. *s* = 0 cannot separate a law from a slaved halo.
+
+*s* depends on the assumed halo recipe, so report the hidden scatter in dex beside it. In the mocks, *s* = 1 is [about 0.07 to 0.08 dex](results/scatter-scale.md).
+
 ## Feasibility [Sim]
 
 Mock universes use the visible matter, radii and quoted errors of 131 SPARC galaxies. The law, halo recipe and error sizes vary from universe to universe.
@@ -58,6 +62,10 @@ False alarms on slaved universes, when the test universe differs from the traini
 | Catalogue errors 1.5 times too small | 38% |
 
 **This is the main weakness.** An underestimated error looks like hidden information. The training universes must be much more varied before any measured velocity is used.
+
+### The slaved mocks are too loose
+
+With nothing hidden, the slaved mocks scatter by 0.12 to 0.15 dex around the radial acceleration relation. The NIHAO simulations give 0.079 dex in total. The same comparison suggests that *s* may be about 0.5 or less in massive galaxies, where the transformer has little power. See [what *s* means in dex](results/scatter-scale.md).
 
 ## What is already known
 
@@ -107,6 +115,14 @@ Each network trained in under 9 minutes on two ordinary processor cores. No HPC 
 
 **Search result, 30 December 2026:** no match found, and the claim is now narrower. The decision to continue is still open ([#3](https://github.com/Joe-Heffer/neptune-or-vulcan/issues/3)).
 
+### Stage 0.5: is there enough power?
+
+* Measure the hidden scatter in simulated galaxies that contain dark matter, such as [NIHAO](https://arxiv.org/abs/1902.06751), IllustrisTNG or EAGLE. This sets the *s* to expect. It may be below 1, because halos and galaxies grow together
+* Tighten the slaved and independent mock recipes until their scatter agrees with those simulations
+* Forecast the detection rate at the expected *s*, for SPARC and for 4,000 galaxies
+
+**Continue with SPARC if** the forecast detects the expected *s* in at least 80% of mock universes, with 5% false alarms. If only the larger sample passes, publish the forecast and wait for BIG-SPARC. If neither passes, stop and publish the limit.
+
 ### Stage 1: a fair opponent
 
 * Write a full hierarchical Bayesian fit with a flexible halo recipe. This is the opponent that matters, and I have not tested it. Include [correlated errors between radii](https://arxiv.org/abs/2612.25635)
@@ -118,9 +134,9 @@ Each network trained in under 9 minutes on two ordinary processor cores. No HPC 
 ### Stage 2: cases with known answers
 
 * Simulated planetary systems with a hidden planet (Neptune) or a changed law (Mercury)
-* Galaxies from published simulations such as IllustrisTNG, EAGLE and [NIHAO](https://arxiv.org/abs/1902.06751), which contain dark matter. These set the value of *s* to expect. It may be below 1, because halos and galaxies grow together
+* The simulated galaxies from Stage 0.5, now with realistic errors, run through the finished method
 
-**Continue if** the method gets the known cases right and simulated galaxies give an *s* clearly above 0.
+**Continue if** the method gets the known cases right and recovers the *s* measured directly in the simulated galaxies.
 
 ### Stage 3: SPARC
 
@@ -150,6 +166,7 @@ The test covers rotating disc galaxies only. Galaxy clusters and the microwave b
 * `scripts/hidden_state_forecast.py`: mock physics and error model
 * `scripts/hidden_state_recovery.py`: the simple fit
 * `scripts/universe_transformer.py`: networks and stress tests
+* `scripts/scatter_scale.py`: converts *s* into scatter in dex
 * `scripts/simple_fit_comparison.py`: the simple fit on the networks’ test universes
 * `scripts/citation_search.py`: collects papers citing the three seed papers
 
