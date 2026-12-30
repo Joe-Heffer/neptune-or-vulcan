@@ -1,0 +1,30 @@
+# Data & Literature
+
+All data tables are kept out of version control (`data/` is gitignored) and fetched locally when needed.
+
+## Galaxy rotation-curve datasets
+
+| Dataset | Galaxies | Mass models | Availability | Role in this project |
+| :--- | :---: | :---: | :--- | :--- |
+| **[SPARC](https://arxiv.org/abs/1606.09251)** | 175 total<br/>*(131 in mock sample, 3,034 radii)* | Yes | Public (fetched via [RARinterpret](https://github.com/Richard-Sti/RARinterpret)) | Development sample. Quality cuts: `Q <= 2`, `i >= 30°`, `>= 8` radial points. `Vobs` stays unopened until Stage 3. |
+| **WALLABY pilot releases** | ~236 kinematic models | — | Public | Potential auxiliary validation sample. |
+| **[Apertif](https://www.aanda.org/articles/aa/full_html/2026/10/aa61305-26/aa61305-26.html)** | 568 | No (3–4 points each) | Hosting not yet confirmed | Limited radial sampling; noted for reference (October 2026). |
+| **[BIG-SPARC](https://arxiv.org/abs/2411.13329)** | ~4,000 | Yes | In preparation (no public release found) | Sealed final test sample (Stage 4). |
+
+!!! note "Scope"
+    This test covers rotating disc galaxies only. Galaxy clusters and the cosmic microwave background provide separate evidence for dark matter that this analysis does not address, and it says nothing about dark energy.
+
+## Prior literature
+
+Key papers shaping the question, error-budget caveats, and novelty check:
+
+| Reference | Summary | Link |
+| :--- | :--- | :--- |
+| **arXiv:2303.11314** (2023) | Measures an intrinsic scatter of 0.034 dex in the radial acceleration relation. | [arXiv:2303.11314](https://arxiv.org/abs/2303.11314) |
+| **arXiv:1803.00022** (2018) | Reports earlier work in which standard dark matter models overpredict RAR scatter by about 3.5&sigma;. | [arXiv:1803.00022](https://arxiv.org/abs/1803.00022) |
+| **arXiv:2305.19978** (2023) | Machine-learning search finding no additional galaxy property that tightens the RAR. | [arXiv:2305.19978](https://arxiv.org/abs/2305.19978) |
+| **arXiv:2610.05871** (Oct 2026) | Fits dark matter halos and modified dynamics to all 175 SPARC galaxies; finds neither clearly ahead. | [arXiv:2610.05871](https://arxiv.org/abs/2610.05871) |
+| **arXiv:2608.08945** (2026) | Audit showing that adjusting stellar mass galaxy by galaxy can create false structure in the residuals. | [arXiv:2608.08945](https://arxiv.org/abs/2608.08945) |
+| **arXiv:1412.3767** (2014) | Describes the idea of a hidden degree of freedom per galaxy. | [arXiv:1412.3767](https://arxiv.org/abs/1412.3767) |
+
+**Novelty assessment (pending Stage 0):** one calibrated measure of hidden per-galaxy information, with the law itself unknown and calibrated on universes with known answers. Short initial searches found no published example; Stage 0 (`#1`–`#3`) will search citations of `2303.11314`, `2305.19978`, and `1803.00022` systematically.
