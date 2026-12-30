@@ -67,6 +67,10 @@ False alarms on slaved universes, when the test universe differs from the traini
 
 With nothing hidden, the slaved mocks scatter by 0.12 to 0.15 dex around the radial acceleration relation. The NIHAO simulations give 0.079 dex in total. The same comparison suggests that *s* may be about 0.5 or less in massive galaxies, where the transformer has little power. See [what *s* means in dex](results/scatter-scale.md).
 
+## A possible second test
+
+Wrong error bars are the main weakness above. The [two-witness proposal](two-witness.md) compares rotation with weak lensing, which has separate errors. It is a proposal and does not change the stages below.
+
 ## What is already known
 
 * The relation between visible matter and motion is very tight. [A 2023 analysis](https://arxiv.org/abs/2303.11314) finds an intrinsic scatter of 0.034 dex.

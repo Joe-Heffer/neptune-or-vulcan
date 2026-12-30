@@ -1,6 +1,6 @@
-"""Collect papers citing the three seed papers, from OpenAlex, INSPIRE and Semantic Scholar.
+"""Collect papers citing a set of seed papers, from OpenAlex, INSPIRE and Semantic Scholar.
 
-Usage: python citation_search.py OUTPUT.json
+Usage: python citation_search.py OUTPUT.json [hidden-state | two-witness]
 Papers are merged by arXiv number, DOI or normalised title.
 """
 import json
@@ -13,11 +13,20 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 # arXiv number: (OpenAlex id, INSPIRE record)
-SEEDS = {
+SEED_SETS = {"hidden-state": {
     "2303.11314": ("W4387517353", 2644381),
     "2305.19978": ("W4386515489", 2664279),
     "1803.00022": ("W2793387999", 1658108),
-}
+}, "two-witness": {
+    "1110.4107": ("W1934278462", 940534),
+    "1211.0543": ("W2034292783", 1198067),
+    "1707.04924": ("W2609618728", None),       # not in INSPIRE
+    "2106.11677": ("W3173780510", 1869711),
+    "2406.09685": ("W4399758777", 2798422),
+    "1004.4626": ("W1884924588", 853167),
+    "1509.06762": ("W2233433857", 1394509),
+}}
+SEEDS = SEED_SETS["hidden-state"]
 
 
 def get(url, tries=4):
@@ -52,6 +61,8 @@ def openalex(seed):
 
 
 def inspire(seed):
+    if SEEDS[seed][1] is None:
+        return
     url = "https://inspirehep.net/api/literature?" + urllib.parse.urlencode({
         "q": f"refersto:recid:{SEEDS[seed][1]}", "size": 250,
         "fields": "titles,abstracts,arxiv_eprints,dois,earliest_date"})
@@ -121,4 +132,6 @@ def main(path):
 
 
 if __name__ == "__main__":
+    if len(sys.argv) > 2:
+        SEEDS = SEED_SETS[sys.argv[2]]
     main(sys.argv[1])
