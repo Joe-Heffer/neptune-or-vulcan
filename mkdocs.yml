@@ -88,6 +88,7 @@ extra_javascript:
 nav:
   - Home: index.md
   - Research Plan: plan.md
+  - Proposed Question [Sim]: research-question.md
   - Method: method.md
   - Results:
       - Feasibility [Sim]: results/feasibility.md
@@ -98,6 +99,7 @@ nav:
   - Code: code.md
   - Research Log:
       - log/index.md
+      - 2026-12-30 · A second witness: log/2026-12-30-two-witness.md
       - 2026-12-30 · What s means in dex: log/2026-12-30-scatter-scale.md
       - 2026-12-30 · Feasibility: log/2026-12-30-feasibility.md
       - Extending This Site: contributing.md
